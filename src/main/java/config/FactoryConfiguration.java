@@ -1,6 +1,11 @@
 package config;
 
-import entity.Customer;
+import entity.manytoMany.Course;
+import entity.manytoMany.Student;
+import entity.oneToMany.Order;
+import entity.oneToMany.User;
+import entity.oneToOne.Client;
+import entity.oneToOne.Passport;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
@@ -12,7 +17,17 @@ public class FactoryConfiguration {
 
     private FactoryConfiguration() {
         Configuration configuration = new Configuration().configure();
-        configuration.addAnnotatedClass(Customer.class);
+
+//        must be using that
+//        configuration.addAnnotatedClass(Customer.class);
+//       configuration.addAnnotatedClass(Client.class);
+//       configuration.addAnnotatedClass(Passport.class);
+        configuration.addAnnotatedClass(User.class);
+        configuration.addAnnotatedClass(Order.class);
+//        configuration.addAnnotatedClass(Student.class);
+//        configuration.addAnnotatedClass(Course.class);
+
+
         sessionFactory = configuration.buildSessionFactory();
     }
 
